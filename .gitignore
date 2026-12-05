@@ -12,3 +12,4 @@ test-results/
 portal-*.png
 .next-start.*.log
 tsconfig.tsbuildinfo
+artifacts/isolation/

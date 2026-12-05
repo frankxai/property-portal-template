@@ -76,6 +76,9 @@ Install order:
 6. Run `npm run db:rls:smoke`.
 7. Confirm `/api/runtime/snapshot` returns counts for only that organization from an owner session.
 
+For a two-organization, six-table runtime proof (read, write, export, delete and
+a FORCE RLS mutation check), see [`docs/ISOLATION-PROOF.md`](./ISOLATION-PROOF.md).
+
 ## Owner Notifications
 
 Notifications use a transactional outbox inside the portal database and a scoped delivery worker. Intake writes the sanitized notification and payload hash before any provider request. The worker owns signed delivery, bounded retry, urgent fallback, and acknowledgement timeout processing.
