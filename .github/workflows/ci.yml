@@ -45,3 +45,47 @@ jobs:
       - name: Weekly owner review smoke
         if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
         run: npm run weekly:smoke
+
+  isolation-proof:
+    name: Isolation proof (Postgres service container)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: property_os_isolation
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d property_os_isolation"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ADMIN_DATABASE_URL: postgres://postgres:postgres@localhost:5432/property_os_isolation
+      DATABASE_URL: postgres://property_os_owner:isolation_owner_pw@localhost:5432/property_os_isolation
+      APP_DATABASE_URL: postgres://property_os_app:isolation_app_pw@localhost:5432/property_os_isolation
+      ISOLATION_OWNER_PASSWORD: isolation_owner_pw
+      ISOLATION_APP_PASSWORD: isolation_app_pw
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tenant isolation proof
+        run: npm run test:isolation
+      - name: Prove the proof catches a FORCE RLS regression
+        run: npm run test:isolation:mutation
+      - name: Upload isolation export
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolation-export
+          path: artifacts/isolation/
+          if-no-files-found: ignore
+
