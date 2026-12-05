@@ -68,14 +68,15 @@ export function connect(rawUrl, max = 4) {
   return postgres(rawUrl, {
     max,
     idle_timeout: 20,
-    connect_timeout: 10
+    connect_timeout: 10,
+    onnotice: false
   });
 }
 
 export function connectAdmin(rawUrl) {
   assertLocalDatabaseUrl(rawUrl, "ADMIN_DATABASE_URL");
   // A single connection keeps SET ROLE session-scoped for the schema apply.
-  return postgres(rawUrl, { max: 1, idle_timeout: 0, connect_timeout: 10 });
+  return postgres(rawUrl, { max: 1, idle_timeout: 0, connect_timeout: 10, onnotice: false });
 }
 
 function quotedLiteral(value) {

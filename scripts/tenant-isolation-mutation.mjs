@@ -13,10 +13,9 @@ import {
   connect,
   connectAdmin,
   ensureIsolationDatabase,
-  seedFixtures,
   setForceRls
 } from "./lib/isolation-harness.mjs";
-import { TENANT_TABLES } from "./lib/isolation-fixtures.mjs";
+import { TENANT_TABLES, seedFixtures } from "./lib/isolation-fixtures.mjs";
 
 const databaseUrl = process.env.DATABASE_URL;
 const adminUrl = process.env.ADMIN_DATABASE_URL;
