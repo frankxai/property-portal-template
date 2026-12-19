@@ -30,6 +30,8 @@
     "auth:hash": "node scripts/generate-owner-passcode-hash.mjs",
     "install:proof": "node --experimental-strip-types scripts/install-proof-packet.mjs",
     "db:rls:smoke": "node scripts/postgres-rls-smoke.mjs",
+    "test:isolation": "node scripts/tenant-isolation-proof.mjs",
+    "test:isolation:mutation": "node scripts/tenant-isolation-mutation.mjs",
     "visual:qa": "node scripts/visual-qa.mjs",
     "audit": "npm audit --audit-level=moderate",
     "investment:smoke": "node --experimental-strip-types scripts/investment-model-smoke.mjs",
